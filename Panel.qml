@@ -4,12 +4,16 @@ import Quickshell
 import Quickshell.Io
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 Panel {
   id: root
   moduleName: "io.github.wouldja.mouse"
   ipcTarget: "io.github.wouldja.mouse"
+
+  readonly property color ink: bar ? bar.foreground : Commons.Color.foreground
+  readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   property real sensitivity: 0
   property string accelProfile: "adaptive"
@@ -403,14 +407,14 @@ Panel {
             width: parent.width
             title: "Mouse"
             iconSize: Style.font.title
-            detail: "1.2.0"
+            detail: "1.2.1"
             meta: Model.heroMeta({
               accelProfile: root.accelProfile,
               naturalScroll: root.naturalScroll,
               leftHanded: root.leftHanded
             }, speedSection.dragging ? speedSection.liveValue : root.speedPercent)
-            foreground: root.bar.foreground
-            fontFamily: root.bar.fontFamily
+            foreground: root.ink
+            fontFamily: root.fontFamily
             iconComponent: heroIcon
           }
 
@@ -523,8 +527,8 @@ Panel {
     Text {
       textFormat: Text.PlainText
       text: "󰍽"
-      color: root.bar.foreground
-      font.family: root.bar.fontFamily
+      color: root.ink
+      font.family: root.fontFamily
       font.pixelSize: Style.font.title
     }
   }
@@ -552,8 +556,8 @@ Panel {
       PanelSectionHeader {
         id: header
         text: sliderSection.title
-        foreground: root.bar.foreground
-        fontFamily: root.bar.fontFamily
+        foreground: root.ink
+        fontFamily: root.fontFamily
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
       }
@@ -562,8 +566,8 @@ Panel {
         id: valueLabel
         textFormat: Text.PlainText
         text: sliderSection.valueText
-        color: Qt.darker(root.bar.foreground, 1.4)
-        font.family: root.bar.fontFamily
+        color: Qt.darker(root.ink, 1.4)
+        font.family: root.fontFamily
         font.pixelSize: Style.font.caption
         font.bold: true
         anchors.right: parent.right
@@ -578,7 +582,7 @@ Panel {
       height: slider.implicitHeight
       hasCursor: root.cursorActive && root.focusSection === sliderSection.sectionId && root.selectedIndex === -1
       onHasCursorChanged: if (hasCursor) root.ensureCursorVisible(sliderRow)
-      foreground: root.bar.foreground
+      foreground: root.ink
       outline: true
 
       PanelSlider {
@@ -618,8 +622,8 @@ Panel {
 
     PanelSectionHeader {
       text: choiceSection.title
-      foreground: root.bar.foreground
-      fontFamily: root.bar.fontFamily
+      foreground: root.ink
+      fontFamily: root.fontFamily
     }
 
     Grid {
@@ -640,8 +644,8 @@ Panel {
           width: choiceRow.cellWidth
           text: modelData.label
           fontSize: Style.font.caption
-          foreground: root.bar.foreground
-          fontFamily: root.bar.fontFamily
+          foreground: root.ink
+          fontFamily: root.fontFamily
           horizontalPadding: Style.spacing.sm
           verticalPadding: Style.space(4)
           bordered: true
@@ -671,7 +675,7 @@ Panel {
     color: "transparent"
     borderSpec: Border.controlSpec(
       (root.cursorActive && root.focusSection === sectionId) || mouse.containsMouse ? "hover-cursor" : "normal",
-      root.bar.foreground, Color.accent)
+      root.ink, Commons.Color.accent)
 
     Row {
       anchors.fill: parent
@@ -682,8 +686,8 @@ Panel {
       Text {
         textFormat: Text.PlainText
         text: toggleRow.label
-        color: root.bar.foreground
-        font.family: root.bar.fontFamily
+        color: root.ink
+        font.family: root.fontFamily
         font.pixelSize: Style.font.caption
         font.bold: true
         elide: Text.ElideRight
@@ -696,8 +700,8 @@ Panel {
         checked: toggleRow.checked
         interactive: false
         trackHeight: Style.space(16)
-        foreground: root.bar.foreground
-        accent: Color.accent
+        foreground: root.ink
+        accent: Commons.Color.accent
         anchors.verticalCenter: parent.verticalCenter
       }
     }
